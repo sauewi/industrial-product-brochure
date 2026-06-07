@@ -30,6 +30,24 @@
       "prompt": "The 24 approved page images are ready. Prepare files for a print shop.",
       "expected_output": "Audits page count/order/ratio/DPI, creates or recommends a combined A4 PDF, original-image ZIP, print instructions, bleed note, and proofing advice.",
       "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "The page number update passed, but now I notice the white cover-up patch is obvious on pages with tinted backgrounds. Fix it and export again.",
+      "expected_output": "Classifies this as a production-layer repair, restores or works from the accepted page images, removes old marks with local background-aware repair instead of flat white blocks, preserves approved design layers, audits the changed pages, and regenerates the PDF after image changes.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Use an image model to make the next product brochure page, but do not overload the prompt. The page needs to look more commercially designed.",
+      "expected_output": "Creates a compact design brief before prompting, separates exact text/assets/specifications from generative visual instructions, uses image generation only where product truth is safe, and runs editor/aesthetic/sales gates before showing a preview.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "The page is clean, but the actual machine is only a tiny part of the A4 page because the photo has a big white canvas. Redo it.",
+      "expected_output": "Identifies a scale failure, measures the visible machine body rather than the image canvas, enlarges/rebalances or splits the page, and self-rejects any preview where catalog-subject machines remain thumbnails.",
+      "files": []
     }
   ]
 }

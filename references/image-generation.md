@@ -12,6 +12,19 @@ Use image generation for:
 - controlled visual exploration;
 - process effect samples when the machine identity is protected by locked assets.
 
+## Design First, Prompt Second
+
+Do not use a long prompt as a substitute for design thinking. First decide the page role, visual hierarchy, product scale, grid, evidence, and catalog tone. Then write a compact prompt for the parts that should be generated.
+
+Separate:
+
+- exact text, model names, and specifications;
+- locked product assets;
+- generated sample or background prompt;
+- deterministic overlay or layout instructions.
+
+This prevents the prompt from becoming a checklist that technically includes many constraints while still producing a weak brochure page.
+
 ## Risky Uses
 
 Avoid free generation for:
@@ -64,6 +77,7 @@ If using a full-page image model:
 
 - list exact text before generation;
 - reduce small text density;
+- prepare a compact design brief instead of a giant rule dump;
 - use the approved logo asset when possible;
 - inspect for typo, logo drift, model mismatch, false mechanisms, and missing parts;
 - regenerate or switch to deterministic layout when correctness fails.

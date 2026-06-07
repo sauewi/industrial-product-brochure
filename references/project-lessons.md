@@ -51,3 +51,15 @@ Design references, Open Design outputs, or famous-company brochures can sharpen 
 ## 10. Print Delivery Is Part of the Job
 
 The project is not finished when the last page image is approved. Final delivery should include page-order verification, A4 PDF, original-image ZIP, print instructions, bleed note, and proofing advice.
+
+## 11. Design Before Prompting
+
+When a page is generated directly from a long rule dump, the model may satisfy fragments while missing the brochure role. First describe the page as a designed object: role, reader first glance, visual mass, grid, evidence, tone, and prohibitions. Then compress that into a short prompt or deterministic layout plan.
+
+## 12. Self-Rejection Saves Iterations
+
+The agent should act like a strict editor before the user sees a draft. If the page looks like a website, manual, poster, or generic template, reject it internally and rebuild the failing layer.
+
+## 13. Repair Work Must Respect the Existing Surface
+
+Final-stage changes such as page numbers, logos, or footers should not leave visible patches. If a page background is not pure white, do not cover old marks with a white rectangle. Reconstruct the local background and verify in a contact sheet.

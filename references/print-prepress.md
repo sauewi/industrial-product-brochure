@@ -42,6 +42,7 @@ For image-based brochure pages:
 - Preserve the approved page images.
 - Do not let the print shop guess page order from loose files.
 - If color is important, request a physical proof.
+- If any approved page image changes after PDF export, the previous PDF is stale and must be regenerated.
 
 ## Color
 
@@ -72,3 +73,12 @@ The instruction file should state:
 - bleed status;
 - proofing request;
 - color caution.
+
+## Final-Stage Revisions
+
+Small changes near delivery can create visible artifacts:
+
+- Do not cover old page numbers, marks, or logos with a plain block unless the background is truly uniform.
+- Match local background color, gradient, texture, and anti-aliasing.
+- Keep a backup before overwriting final page images.
+- Re-run page audit and PDF export after the repair.

@@ -1,6 +1,7 @@
 ---
 name: industrial-product-brochure
 description: Use whenever creating, revising, reviewing, or preparing print-ready industrial product brochures, machinery catalogs, A4 product pages, image-generation brochure pages, multi-model comparison pages, application/sample pages, covers, back covers, or print-shop delivery files. Trigger even if the user only says "make the next page" when product assets, model names, specifications, machinery photos, page approval, or print delivery are involved.
+version: 1.0.0
 ---
 
 # Industrial Product Brochure
@@ -40,15 +41,16 @@ Follow this sequence for each page:
 5. Map each asset to model/name/application/role.
 6. Run the buyer-view design chain.
 7. Run the art-direction pass.
-8. Choose a layout archetype.
-9. Build a preview, not a master.
-10. Measure print size and readability.
-11. Run the aesthetic gate and sales gate.
-12. Show the preview ID and path.
-13. Wait for explicit approval.
-14. After approval, generate the master from the approved logic.
-15. Verify dimensions and visual match.
-16. For final delivery, create PDF/ZIP/print instructions and audit page order.
+8. Write a compact design brief before prompting or laying out.
+9. Choose a layout archetype and visual-mass plan.
+10. Build a preview, not a master.
+11. Measure print size and readability.
+12. Run the editor review, aesthetic gate, and sales gate.
+13. Show the preview ID and path.
+14. Wait for explicit approval.
+15. After approval, generate the master from the approved logic.
+16. Verify dimensions and visual match.
+17. For final delivery, create PDF/ZIP/print instructions and audit page order.
 
 ## Work Folder
 
@@ -68,7 +70,7 @@ If the user's project uses localized folder names, keep their convention. The im
 
 ## Manifest Template
 
-Write this before designing. Keep it practical and page-specific.
+Write this before designing. Keep it practical and page-specific. Use `templates/page-manifest.md` when creating a real project file.
 
 ```text
 P{page} Manifest
@@ -95,6 +97,7 @@ Buyer-view design chain:
 Art direction:
 - Page role:
 - Layout archetype:
+- Design brief:
 - Visual hierarchy:
 - Primary visual mass:
 - Image treatment:
@@ -102,6 +105,11 @@ Art direction:
 - Accent budget:
 - White-space strategy:
 - Aesthetic risks:
+
+Editor review:
+- Self-reject reason:
+- Revision layer:
+- Proof needed before showing:
 
 Print rules:
 - Target size:
@@ -139,6 +147,24 @@ Ask:
 - What is the most likely failure: template fatigue, web-page feel, manual page, sample takeover, machine shrinkage, or decoration clutter?
 
 Good art direction is not decoration. It is a decision that makes the product easier to inspect and sell.
+
+## Design Brief Before Prompt
+
+Before using an image model or visual design tool, translate the page into a short design brief. Think like a catalog designer first, then compress the instruction for the tool.
+
+Use this structure:
+
+```text
+Role: [product hero / series catalog / application proof / cover / back cover / delivery]
+Reader first glance: [machine / product shape / application / brand]
+Main visual mass: [what owns the largest area, with approximate share]
+Grid: [1-column hero / 2-band / 3-column / asymmetric / specimen strip]
+Evidence: [machine photo / sample photo / mechanism / max range / option list]
+Tone: [quiet technical / premium catalog / dense comparison / restrained corporate]
+Do not do: [wrong assets / tiny machines / web hero / manual copy / decorative clutter]
+```
+
+If using image generation, turn the design brief into a concise prompt. Do not paste every rule into the prompt. Keep exact text, model names, and parameters as a separate checklist for post-generation inspection or deterministic overlay.
 
 ## Layout Archetypes
 
@@ -223,6 +249,16 @@ Never invent specifications, mechanisms, brands, logos, certifications, capaciti
 
 Use cautiously. Full-page generation can be useful for simple heroes, but it can distort machines and text. Inspect for false mechanisms, wrong labels, missing parts, logo drift, and text errors. Switch back to deterministic layout when identity matters.
 
+### Local Visual Repair
+
+When revising an approved page or final delivery file, preserve the accepted layers. Repair only the failing surface unless the role or composition is fundamentally wrong.
+
+- For page numbers, logos, small labels, and footer changes, use deterministic overlays.
+- When clearing old graphics, sample or reconstruct the local background. Do not cover with plain white unless the local background is actually plain white.
+- Do not let a repair rectangle, clone patch, or anti-alias fringe become visible at print size.
+- Re-audit the touched area at the page's real aspect ratio and in a contact sheet with neighboring pages.
+- If the fix changes page geometry, regenerate the audit and delivery PDF.
+
 ## Catalog Voice
 
 Brochure copy should sound like a catalog or technical sales sheet, not a live shopping guide, tutorial, landing page, or internal design rationale.
@@ -301,6 +337,22 @@ Before showing a preview, self-review:
 
 If any answer is weak, revise before showing the user.
 
+## Editor Review Loop
+
+Act like a strict brochure editor before the user sees the draft. This is not a taste memo; it is a go/no-go gate.
+
+Reject your own draft when:
+
+- the page could be mistaken for a website hero, poster, manual page, or internal design rationale;
+- the machine/product cannot be inspected at A4 size;
+- samples, icons, or decoration steal the job of the product photo;
+- the layout is balanced but commercially mute;
+- bilingual type looks like a fallback rather than a deliberate catalog system;
+- a cover/back cover uses product-page grammar;
+- a tool or reference says the design is fine but the page role is still wrong.
+
+When self-rejecting, name the failing layer, rebuild that layer, and keep any layer that already passed truth and user approval.
+
 ## Sales Gate
 
 Review as a skeptical buyer:
@@ -329,6 +381,17 @@ When the user rejects a draft, classify the failure before changing it:
 
 Correct only the failing layer when possible. If layout is accepted but copy is rejected, preserve the layout. If the user rejects basic taste or role fit, rebuild from the page role instead of polishing the same weak composition.
 
+Use this repair ladder:
+
+1. **Truth layer:** asset, model, logo, parameter, page order.
+2. **Scale layer:** machine body size, readable text, A4 inspection.
+3. **Communication layer:** recognition, differentiation, trust proof.
+4. **Genre layer:** brochure vs web page, manual, poster, ad, or dashboard.
+5. **Art layer:** hierarchy, spacing, typography, rhythm, restraint.
+6. **Production layer:** export size, page number, background repair, PDF, ZIP.
+
+Move up only as far as needed. Do not overcorrect one complaint into a different failure.
+
 ## Approval and Master Rules
 
 - Always show a preview first.
@@ -351,6 +414,8 @@ When preparing final delivery:
 
 Use `scripts/audit_pages.py` to check page count, A4 ratio, approximate DPI, and file sizes when image pages are available locally.
 
+Use `templates/print-instructions.txt` as the starting point for the print-shop note, then fill in page count, bleed status, included files, and proofing requirements.
+
 ## Common Failures and Fixes
 
 | Failure | Cause | Fix |
@@ -368,11 +433,14 @@ Use `scripts/audit_pages.py` to check page count, A4 ratio, approximate DPI, and
 | Chinese typography weak | Bad fallback font | Use deliberate CJK fonts |
 | Back cover overdecorated | Product-page grammar reused | Use quiet logo/contact hierarchy |
 | Tool says OK but page weak | Reference treated as approval | Self-reject and rebuild |
+| Revision patch visible | Old mark was covered with a flat color | Repair with local background sampling or rebuild the layer |
+| Prompt becomes a rule dump | Constraints were pasted instead of designed | Write a design brief, then compress the prompt |
 
 ## When More Detail Is Needed
 
 Read only the relevant reference:
 
 - `references/project-lessons.md` for distilled lessons from a real 24-page machinery brochure project.
+- `references/design-review.md` for editor-style review, self-rejection, and revision triage.
 - `references/print-prepress.md` for A4, bleed, PDF, ZIP, and print-shop delivery notes.
 - `references/image-generation.md` for using image models without losing product truth.

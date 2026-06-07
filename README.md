@@ -4,6 +4,8 @@ An agent skill for creating, revising, reviewing, and preparing print-ready indu
 
 This skill was distilled from a real multi-page machinery brochure project where the hard parts were not "making pretty images"; they were asset truth, model-photo mapping, machine scale at A4, buyer communication, bilingual typography, approval discipline, and print-shop delivery.
 
+The skill is designed for agent workflows that combine user-supplied product assets, deterministic layout/editing, optional image generation, and final print delivery.
+
 ## What It Helps With
 
 - A4 machinery brochure pages
@@ -53,11 +55,36 @@ Prepare the approved brochure pages for a print shop.
 1. Lock the user's assets before designing.
 2. Write a manifest before visual production.
 3. Design from the buyer's recognition path.
-4. Choose a page role and layout archetype.
-5. Keep real product images large enough for A4 inspection.
-6. Use image generation only where it does not damage product truth.
-7. Show previews before masters.
-8. Package final delivery as PDF + original images + print instructions.
+4. Write a compact design brief before prompting or laying out.
+5. Choose a page role and layout archetype.
+6. Keep real product images large enough for A4 inspection.
+7. Use image generation only where it does not damage product truth.
+8. Run an editor-style self-review before showing drafts.
+9. Show previews before masters.
+10. Package final delivery as PDF + original images + print instructions.
+
+## Workflow at a Glance
+
+```text
+user assets
+  -> allowed-assets folder
+  -> manifest and asset/model mapping
+  -> buyer-view design chain
+  -> art direction and compact design brief
+  -> preview with measured product scale
+  -> editor review + sales gate + print gate
+  -> user approval
+  -> final master
+  -> A4 PDF / ZIP / print instructions
+```
+
+## What Makes It Different
+
+- It treats a brochure page as a sales communication object, not a poster.
+- It measures the visible product body instead of counting white photo canvas.
+- It separates truth, scale, communication, genre, art, and production failures during revisions.
+- It discourages giant all-purpose prompts; design the page first, then use concise prompts or deterministic layout.
+- It includes print-shop delivery habits: page order, A4 PDF, original images, bleed notes, and proofing instructions.
 
 ## Included Files
 
@@ -65,12 +92,17 @@ Prepare the approved brochure pages for a print shop.
 industrial-product-brochure/
   SKILL.md
   README.md
+  CHANGELOG.md
   LICENSE
   evals/evals.json
   references/
+    design-review.md
     image-generation.md
     print-prepress.md
     project-lessons.md
+  templates/
+    page-manifest.md
+    print-instructions.txt
   scripts/
     audit_pages.py
 ```
@@ -84,6 +116,10 @@ python scripts/audit_pages.py /path/to/progress-folder --expected-pages 24
 ```
 
 The script reports page order, pixel size, A4 ratio, approximate print DPI, and missing pages.
+
+## Open Source Notes
+
+This skill is intentionally generic. It should not require a specific brand, machine category, local folder path, image model, or design tool. If you adapt it for a company, keep company-specific facts in page manifests or project memory rather than hardcoding them into the skill.
 
 ## License
 
